@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easter Egg Hunt - Find Your Perfect Match</title>
+    <meta name="description" content="Discover your Easter personality! Take this fun quiz to find out which Easter character you are.">
+    <meta name="author" content="Edward Brooks - Fantasy Books">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question {
+            display: none;
+        }
+
+        .question.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question h2 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 1.4em;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+            text-align: left;
+        }
+
+        .option:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: translateX(10px);
+        }
+
+        .result {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result.active {
+            display: block;
+        }
+
+        .result-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        .result h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 2em;
+        }
+
+        .result p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .traits {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .traits h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .traits ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        .traits li {
+            padding: 5px 0;
+            color: #555;
+        }
+
+        .traits li:before {
+            content: "🐰 ";
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: transform 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .share-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .twitter {
+            background: #1DA1F2;
+            color: white;
+        }
+
+        .whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .facebook {
+            background: #4267B2;
+            color: white;
+        }
+
+        .book-promo {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            color: white;
+        }
+
+        .book-promo h3 {
+            margin-bottom: 10px;
+        }
+
+        .book-promo a {
+            color: #fff;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+        .book-promo a:hover {
+            color: #ffd700;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            margin-top: 20px;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .intro {
+            display: block;
+        }
+
+        .intro.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="intro" id="intro">
+            <h1>🥚 Easter Egg Hunt</h1>
+            <p class="subtitle">Discover your Easter personality! Are you the playful Bunny or the wise Owl?</p>
+            <div style="font-size: 4em; margin: 30px 0;">🐣🌷🐰</div>
+            <p style="color: #666; margin-bottom: 20px;">Answer 8 fun questions to find out which Easter character matches your personality!</p>
+            <button class="start-btn" onclick="startQuiz()">Start the Hunt!</button>
+        </div>
+
+        <div id="quiz">
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            <div id="questions"></div>
+        </div>
+
+        <div class="result" id="result">
+            <div class="result-icon" id="result-icon"></div>
+            <h2 id="result-title"></h2>
+            <p id="result-description"></p>
+            <div class="traits">
+                <h3>Your Easter Traits:</h3>
+                <ul id="result-traits"></ul>
+            </div>
+            <div class="share-buttons">
+                <a class="share-btn twitter" onclick="shareTwitter()">Share on X</a>
+                <a class="share-btn whatsapp" onclick="shareWhatsApp()">Share on WhatsApp</a>
+            </div>
+            <div class="book-promo">
+                <h3>📚 Love Fantasy Adventures?</h3>
+                <p>Check out Edward Brooks' epic series:<br>
+                <strong>Imani: The Warrior Nun</strong> • <strong>Amara: The Enchantress</strong> • <strong>Wendy: The Chosen Empress</strong></p>
+                <p style="margin-top: 10px;">
+                    <a href="https://www.amazon.com/author/edwardbrooks" target="_blank">Get Your Books on Amazon →</a>
+                </p>
+            </div>
+            <button class="start-btn" onclick="restartQuiz()" style="margin-top: 20px;">Take Quiz Again</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "It's Easter morning! What's your first move?",
+                options: [
+                    "Wake up early to hunt for eggs! 🌅",
+                    "Sleep in, then enjoy a lazy brunch 🥞",
+                    "Get everyone organized for the day 📋",
+                    "Create an elaborate treasure map 🗺️"
+                ]
+            },
+            {
+                question: "What's your ideal Easter activity?",
+                options: [
+                    "Traditional egg hunt in the garden 🥚",
+                    "Baking and decorating treats 🧁",
+                    "Family games and competitions 🎮",
+                    "Crafting and decorating 🎨"
+                ]
+            },
+            {
+                question: "Pick an Easter treat:",
+                options: [
+                    "Chocolate bunny 🍫",
+                    "Jelly beans collection 🌈",
+                    "Hot cross buns 🥐",
+                    "Cadbury cream egg 🥚"
+                ]
+            },
+            {
+                question: "Your friends describe you as...",
+                options: [
+                    "Energetic and playful ⚡",
+                    "Warm and caring 💝",
+                    "Smart and thoughtful 🤓",
+                    "Creative and imaginative ✨"
+                ]
+            },
+            {
+                question: "What's your spring vibe?",
+                options: [
+                    "Outdoor adventures 🌳",
+                    "Cozy gatherings ☕",
+                    "Learning new things 📚",
+                    "Artistic projects 🖼️"
+                ]
+            },
+            {
+                question: "Choose a spring flower:",
+                options: [
+                    "Bright yellow daffodil 🌼",
+                    "Pink cherry blossom 🌸",
+                    "Purple lavender 💜",
+                    "Colorful tulip 🌷"
+                ]
+            },
+            {
+                question: "What's your superpower?",
+                options: [
+                    "Endless energy 🔋",
+                    "Making everyone feel welcome 🤗",
+                    "Solving any problem 🧩",
+                    "Seeing beauty everywhere 🌈"
+                ]
+            },
+            {
+                question: "Perfect Easter Sunday ends with...",
+                options: [
+                    "Still playing outside at sunset 🌅",
+                    "Cozy movie night with family 🎬",
+                    "Planning next week's adventures 📅",
+                    "Creating memories through photos 📸"
+                ]
+            }
+        ];
+
+        const results = {
+            bunny: {
+                icon: "🐰",
+                title: "You're the Easter Bunny!",
+                description: "You're full of energy, playful, and always ready for an adventure! Your enthusiasm is contagious, and you bring joy to everyone around you. Like the Easter Bunny, you love spreading happiness and surprises!",
+                traits: ["Energetic & Playful", "Adventurous Spirit", "Joy-Bringer", "Always Active", "Loves Surprises"]
+            },
+            chick: {
+                icon: "🐣",
+                title: "You're the Spring Chick!",
+                description: "You're warm, nurturing, and have a heart of gold! You care deeply about your loved ones and always make sure everyone feels included. Your gentle nature brings comfort to those around you.",
+                traits: ["Nurturing & Caring", "Warm Heart", "Family-Oriented", "Gentle Soul", "Brings Comfort"]
+            },
+            owl: {
+                icon: "🦉",
+                title: "You're the Wise Owl!",
+                description: "You're thoughtful, intelligent, and always have a plan! People come to you for advice because of your wisdom and problem-solving skills. You see things others miss and love learning new things.",
+                traits: ["Wise & Thoughtful", "Great Problem-Solver", "Natural Leader", "Love Learning", "Strategic Mind"]
+            },
+            fox: {
+                icon: "🦊",
+                title: "You're the Clever Fox!",
+                description: "You're creative, cunning, and full of surprises! Your imagination knows no bounds, and you always find unique solutions to challenges. You see the world through an artistic lens.",
+                traits: ["Creative & Imaginative", "Clever Problem-Solver", "Artistic Soul", "Unique Perspective", "Full of Surprises"]
+            }
+        };
+
+        let currentQuestion = 0;
+        let answers = [];
+
+        function startQuiz() {
+            document.getElementById('intro').classList.add('hidden');
+            document.getElementById('quiz').style.display = 'block';
+            renderQuestions();
+            showQuestion(0);
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions');
+            container.innerHTML = questions.map((q, i) => `
+                <div class="question ${i === 0 ? 'active' : ''}" data-index="${i}">
+                    <h2>${q.question}</h2>
+                    <div class="options">
+                        ${q.options.map((opt, j) => `
+                            <div class="option" onclick="selectAnswer(${i}, ${j})">${opt}</div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showQuestion(index) {
+            document.querySelectorAll('.question').forEach((q, i) => {
+                q.classList.toggle('active', i === index);
+            });
+            const progress = ((index + 1) / questions.length) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        }
+
+        function selectAnswer(questionIndex, answerIndex) {
+            answers[questionIndex] = answerIndex;
+            if (questionIndex < questions.length - 1) {
+                showQuestion(questionIndex + 1);
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('result').classList.add('active');
+
+            // Calculate result
+            const bunnyAnswers = [0, 0, 0, 0, 0, 0, 0, 0];
+            const chickAnswers = [1, 1, 1, 1, 1, 1, 1, 1];
+            const owlAnswers = [2, 2, 2, 2, 2, 2, 2, 2];
+            const foxAnswers = [3, 3, 3, 3, 3, 3, 3, 3];
+
+            let scores = { bunny: 0, chick: 0, owl: 0, fox: 0 };
+            answers.forEach((answer, i) => {
+                if (answer === 0) scores.bunny++;
+                else if (answer === 1) scores.chick++;
+                else if (answer === 2) scores.owl++;
+                else if (answer === 3) scores.fox++;
+            });
+
+            const maxScore = Math.max(...Object.values(scores));
+            const resultType = Object.keys(scores).find(key => scores[key] === maxScore);
+            const result = results[resultType];
+
+            document.getElementById('result-icon').textContent = result.icon;
+            document.getElementById('result-title').textContent = result.title;
+            document.getElementById('result-description').textContent = result.description;
+            document.getElementById('result-traits').innerHTML = result.traits.map(t => `<li>${t}</li>`).join('');
+
+            window.currentResult = result;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            answers = [];
+            document.getElementById('result').classList.remove('active');
+            document.getElementById('intro').classList.remove('hidden');
+            document.getElementById('quiz').style.display = 'none';
+        }
+
+        function shareTwitter() {
+            const result = window.currentResult;
+            const text = `I'm the ${result.title}! 🐰🥚 What's your Easter personality? Find out now!`;
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${url}`, '_blank');
+        }
+
+        function shareWhatsApp() {
+            const result = window.currentResult;
+            const text = `I'm the ${result.title}! 🐰🥚 What's your Easter personality? Find out now! ${window.location.href}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
